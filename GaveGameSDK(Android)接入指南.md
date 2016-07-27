@@ -33,7 +33,7 @@ gavegameSDK 是天赐之恒有限公司提供给游戏开发者用于将游戏�
 
 请先在GaveGameSDK的管理后台创建App，获得AppKey。
 ##### <span id="2.2">2.2 导入SDK</span>
-天赐支付平台SDK是library库的形式导入至项目中的，请按照以下步骤导入SDK:
+天赐SDK是library库的形式导入至项目中的，请按照以下步骤导入SDK:
 
 - 下载云视支付平台SDK并解压缩。
 - 导入GaveGameSDK工程。
@@ -52,7 +52,7 @@ gavegameSDK 是天赐之恒有限公司提供给游戏开发者用于将游戏�
  <font color=red>【V1.7.0 Change】有改动，请重新复制</font> 
 
 
-	<uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="com.android.vending.BILLING" />
     <uses-permission android:name="android.permission.READ_PHONE_STATE" />
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
