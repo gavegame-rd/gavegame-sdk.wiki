@@ -2,7 +2,7 @@
 
 ###文档结构：
 
-[***1.概述***](GaveGameSDK(Android)接入指南#1.概述)	
+[***1.概述***](GaveGameSDK(Android)接入指南#1.概述)<br>	
 [***2.环境搭建***](GaveGameSDK(Android)接入指南#2.环境搭建)<br>
 --[2.1参数获取](#2.1)<br>
 --[2.2 导入SDK](#2.2)<br>
