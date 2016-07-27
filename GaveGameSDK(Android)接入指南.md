@@ -23,11 +23,11 @@
 --[3.12获取appID接口](#3.12)<br>
 [***4.FAQ***](#title_4)
 
-#1.概述
+###1.概述
 ***
 gavegameSDK 是天赐之恒有限公司提供给游戏开发者用于将游戏接入各游戏平台的工具包，包括用户注册、登录、支付及统计等功能。
 本文将介绍快速集成gavegameSDK的方法，帮助游戏开发者顺利接入SDK。
-#2.环境搭建
+###2.环境搭建
 ***
 ##### <span id="2.1">2.1 参数获取</span>
 
@@ -38,7 +38,7 @@ gavegameSDK 是天赐之恒有限公司提供给游戏开发者用于将游戏�
 - 下载云视支付平台SDK并解压缩。
 - 导入GaveGameSDK工程。
 - 进入 GaveGameSDK工程Properties,Android选项,勾选IsLibrary选项。
-- 在您的工程的Properties,Android选项中,将tivicloud_sdk工程引入。
+- 在您的工程的Properties,Android选项中,将GaveGameSDKRelease工程引入。
 
 ##### <span id="2.3">2.3 复制文件</span>
 复制TivicloudSDKDemo中TivicloudSDK.xml与tivicloud_strings.xml至对应位置。
