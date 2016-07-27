@@ -1,4 +1,4 @@
-## GaveGameSDK接入指南(Android)
+
 
 ###文档结构：
 
