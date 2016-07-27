@@ -1,17 +1,4 @@
-## 天赐支付平台SDK接入指南-V1.7.0
-
-
-
-| 时间 | 文档版本 | 修订人 | 备注|
-| ------- |:--------:| -----:|
-|2014/09/13|      |gavegameSDK|       草稿|
-|2014/09/25|V1.0.0|gavegameSDK|调整文档框架|
-|2014/11/20|V1.1.0|gavegameSDK|加入生命周期接口<br>调整悬浮窗接口<br>加入绑定游戏信息接口
-|2015/03/05|V1.2.0|gavegameSDK|增加悬浮窗账户信息注册接口<br>增加登出接口
-|2015/05/20|V1.3.0|gavegameSDK|调整权限列表<br>调整AndroidManifest项
-|2015/07/16|V1.4.0|gavegameSDK|调整权限列表<br>修复user类的说明<调整AndroidManifest项>
-|2015/12/08|V1.6.0|gavegameSDK|增加两个生命周期接口<br>增加两个获取appID和channelId接口
-|2016/7/22|V1.7.0|gavegameSDK|Android6.0适配<br> 调整AndroidManifest配置<br>增加悬浮窗吸边隐藏功能<br>增加权限修改的界面GrantActivity
+## GaveGameSDK接入指南(Android)
 
 ###文档结构：
 
