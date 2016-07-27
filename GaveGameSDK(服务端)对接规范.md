@@ -43,15 +43,22 @@ server_base_url   |服务器基础地址   |Gavegame服务器基础地址
 ## <span id="title_1">1.基本介绍</span>
 
 
-    游戏开发者使用Gavegame游戏SDK接入时，会拿到app_id, channel_id, app_key和secret_key这些信息。app_id是Gavegame分配给游戏的唯一id；channel_id是游戏所上的平台，如google play的channel_id是1，app store的channel_id是2。app_key用来验证游戏前端请求，secret_key用来验证游戏服务器和Gavegame服务器间通信，比如用户登陆认证和支付回调，  
+  游戏开发者使用Gavegame游戏SDK接入时，会拿到app_id, channel_id, app_key和secret_key这些信息。
+app_id是Gavegame分配给游戏的唯一id；channel_id是游戏所上的平台，如google play的channel_id是1，
+app store的channel_id是2。app_key用来验证游戏前端请求，secret_key用来验证游戏服务器和Gavegame服务器间通信，
+比如用户登陆认证和支付回调，  
 <font color=red>请妥善保管secret_key，不要写到前端代码中。</font> 
-  
-    网络游戏需要用户进行登陆，如平台不要求使用平台账号，则使用Gavegame账号完成注册、登陆。用户登陆成功后，SDK会返回用户user_id和用户的登陆凭证login_token给游戏，游戏需要使用user_id和login_token与Gavegame服务器验证用户是否合法。
+
+  网络游戏需要用户进行登陆，如平台不要求使用平台账号，则使用Gavegame账号完成注册、登陆。用户登陆成功后，
+SDK会返回用户user_id和用户的登陆凭证login_token给游戏，游戏需要使用user_id和login_token与Gavegame服务器验证用户是否合法。
 <br>
 
-      支付流程是异步进行的，并需要Gavegame服务器验证用户的支付订单，在验证完成后，Gavegame服务器会通知游戏服务器。具体流程：
-      
-      用户发起支付，SDK与支付渠道通信弹出支付界面，用户完成支付，SDK返回支付结果，如果支付成功， Gavegame服务器与支付渠道验证订单完成后，会使用游戏方提供的服务器回调地址通知游戏服务器，请在给用户操作完订单（加金币、成为VIP等）后返回处理结果。如果请求失败，服务器会继续尝试。因为网络等原因，Gavegame服务器有可能对成功的订单再次通知，为防止重复加金币，游戏服务器需要做好对同一订单重复通知的处理。
+支付流程是异步进行的，并需要Gavegame服务器验证用户的支付订单，在验证完成后，Gavegame服务器会通知游戏服务器。具体流程：
+   用户发起支付，SDK与支付渠道通信弹出支付界面，用户完成支付，SDK返回支付结果，如果支付成功， 
+Gavegame服务器与支付渠道验证订单完成后，会使用游戏方提供的服务器回调地址通知游戏服务器，
+请在给用户操作完订单（加金币、成为VIP等）后返回处理结果。如果请求失败，服务器会继续尝试。
+因为网络等原因，Gavegame服务器有可能对成功的订单再次通知，为防止重复加金币，游戏服务器需要做好对同一订单重复通知的处理。
+
 ## <span id="title_2">2.基本流程</span>
 ### <span id="2.1">2.1 登录</span>
  ![mulv_1](pic/pic1.png)
@@ -107,7 +114,7 @@ Request_url?参数1=值1&参数2=值2&….&参数n=值n，文本参数值需根�
     测试：http://test.tivicloud.com/api/server/check_user
 ####<span id="3.4">3.4 传入参数格式</span>
 参数名| 参数类型| 参数说明 | 备注|
-| ------- |:--------:| -----:|
+| -------  | ------- |:--------:| -----:|
 app_id    |string |游戏id|必选
 channel_id   |string |渠道id|必选
 user_id   |string |用户id|必选
@@ -129,7 +136,7 @@ ret状态码有3种，0为验证成功，-5000为请求格式错误，-5001为lo
 游戏服务器需要提供一个回调url供Gavegame服务器验证订单后通知订单验证结果，如果多个服务器有不同的地址，需提供服务器通知url列表。建议提供正式，测试两套回调url。
 ####<span id="4.4">4.4传入参数格式</span>
 参数名| 参数类型| 参数说明 | 备注|
-| ------- |:--------:| -----:|
+| -------  | ------- |:--------:| -----:|
 user_id   |string |用户id|必选
 product_id   |string |商品id|必选
 sevenga_order_id  |string |Gavegame订单号|必选
