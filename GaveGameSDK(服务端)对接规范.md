@@ -81,8 +81,8 @@ Request_url?参数1=值1&参数2=值2&….&参数n=值n，文本参数值需根�
  【请求地址】
  <br>   
         
-         请求基础地址server_base_url为http://server+app_id.tivicloud.com/api/server , 
-         例如app_id=100，则服务器请求地址为http://server100.tivicloud.com/api/server
+         请求基础地址server_base_url为http://106.75.33.145/api/server 
+         
          
 【通信安全】
 <br>
@@ -108,10 +108,10 @@ Request_url?参数1=值1&参数2=值2&….&参数n=值n，文本参数值需根�
 #### <span id="3.2">3.2 功能描述</span>
 检查用户登入时的login_token是否有效
 ####<span id="3.3">3.3 接口地址</span>
-     正式：http://server+app_id.tivicloud.com/api/server/check_user
+
 <br>
 
-    测试：http://test.tivicloud.com/api/server/check_user
+    测试：http://106.75.33.145/api/server/check_user
 ####<span id="3.4">3.4 传入参数格式</span>
 参数名| 参数类型| 参数说明 | 备注|
 | -------  | ------- |:--------:| -----:|
