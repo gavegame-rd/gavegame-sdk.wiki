@@ -149,6 +149,7 @@ gavegameSDK 是天赐之恒有限公司提供给游戏开发者用于将游戏�
         <activity
             android:name="com.tivicloud.ui.SplashActivity"
             android:configChanges="keyboardHidden|orientation|screenSize">
+            android:screenOrientation="landscape" > //设置闪屏横竖屏
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
