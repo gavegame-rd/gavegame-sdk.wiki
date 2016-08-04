@@ -81,7 +81,7 @@ Request_url?参数1=值1&参数2=值2&….&参数n=值n，文本参数值需根�
  【请求地址】
  <br>   
         
-         请求基础地址server_base_url为http://106.75.33.145/api/server 
+         请求基础地址server_base_url为http://server+app_id.tiancigame.cn/api/server 
          
          
 【通信安全】
@@ -111,7 +111,9 @@ Request_url?参数1=值1&参数2=值2&….&参数n=值n，文本参数值需根�
 
 <br>
 
-    测试：http://106.75.33.145/api/server/check_user
+    正式：http://server+app_id.tiancigame.cn/api/server/check_user
+
+    测试：http://test.tiancigame.cn/api/server/check_user
 ####<span id="3.4">3.4 传入参数格式</span>
 参数名| 参数类型| 参数说明 | 备注|
 | -------  | ------- |:--------:| -----:|
@@ -189,7 +191,7 @@ ret=-1, msg=’具体原因’
      
  3.Sha1生成上述串的sign值，拼接在原url后： 
    
-     http://server100.Tivicloud.com/api/server/check_user?app_id=100&channel_id=1&user_id=77&login_token=1231jsjfjlsf&sign=37d8afb33b07511d471cf11a5a740006e6b939a0
+     http://server100.tiancigame.com/api/server/check_user?app_id=100&channel_id=1&user_id=77&login_token=1231jsjfjlsf&sign=37d8afb33b07511d471cf11a5a740006e6b939a0
      
    <br>  
 ####<span id="6.3">6.3状态码说明</span>
