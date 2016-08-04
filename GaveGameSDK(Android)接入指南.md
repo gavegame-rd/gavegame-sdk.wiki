@@ -38,6 +38,7 @@ gavegameSDK 是天赐之恒有限公司提供给游戏开发者用于将游戏�
 - 下载天赐支付平台SDK并解压缩。
 - 导入GaveGameSDKRelease工程。
 - 进入 GaveGameSDKRelease工程Properties,Android选项,勾选IsLibrary选项。
+
 - 在您的工程的Properties,Android选项中,将GaveGameSDKRelease工程引入。
 
 ##### <span id="2.3">2.3 复制文件</span>
