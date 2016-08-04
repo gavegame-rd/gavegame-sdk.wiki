@@ -41,7 +41,7 @@ gavegameSDK 是天赐之恒有限公司提供给游戏开发者用于将游戏�
 - 在您的工程的Properties,Android选项中,将GaveGameSDKRelease工程引入。
 
 ##### <span id="2.3">2.3 复制文件</span>
-复制TivicloudSDKDemo中TivicloudSDK.xml与tivicloud_strings.xml至对应位置。
+复制GaveGameSDKDemo中TivicloudSDK.xml与tivicloud_strings.xml至对应位置。
 
 注：TivicloudSDK.xml位于demo中aeests文件夹下，tivicloud_strings.xml位于res-values文件夹下。
 
