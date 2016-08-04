@@ -191,7 +191,7 @@ ret=-1, msg=’具体原因’
      
  3.Sha1生成上述串的sign值，拼接在原url后： 
    
-     http://server100.tiancigame.com/api/server/check_user?app_id=100&channel_id=1&user_id=77&login_token=1231jsjfjlsf&sign=37d8afb33b07511d471cf11a5a740006e6b939a0
+     http://server100.tiancigame.cn/api/server/check_user?app_id=100&channel_id=1&user_id=77&login_token=1231jsjfjlsf&sign=37d8afb33b07511d471cf11a5a740006e6b939a0
      
    <br>  
 ####<span id="6.3">6.3状态码说明</span>
