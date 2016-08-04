@@ -35,7 +35,7 @@ gavegameSDK 是天赐之恒有限公司提供给游戏开发者用于将游戏�
 ##### <span id="2.2">2.2 导入SDK</span>
 天赐SDK是library库的形式导入至项目中的，请按照以下步骤导入SDK:
 
-- 下载云视支付平台SDK并解压缩。
+- 下载天赐支付平台SDK并解压缩。
 - 导入GaveGameSDK工程。
 - 进入 GaveGameSDK工程Properties,Android选项,勾选IsLibrary选项。
 - 在您的工程的Properties,Android选项中,将GaveGameSDKRelease工程引入。
