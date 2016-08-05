@@ -180,8 +180,8 @@ ret=-1, msg=’具体原因’
 1.在未加入签名认证之前开发者向Gavegame服务器请求url参数详细信息为： 
           
           app_id=100&channel_id=1&user_id=77&login_token=1231jsjfjlsf
-          如果参数需要urlencode，请提前进行urlencode。
-          
+       
+如果参数需要urlencode，请提前进行urlencode。         
           
 2.在上述url最后追加secret_key： 
       
@@ -189,7 +189,7 @@ ret=-1, msg=’具体原因’
           
           
      
- 3.Sha1生成上述串的sign值，拼接在原url后： (请求顺序与生成sing的顺序保存一致)
+ 3.Sha1生成上述串的sign值，拼接在原url后： (请求顺序与生成sign的顺序保存一致)
    
      http://server100.tiancigame.cn/api/server/check_user?app_id=100&channel_id=1&user_id=77&login_token=1231jsjfjlsf&sign=37d8afb33b07511d471cf11a5a740006e6b939a0
      
