@@ -121,7 +121,7 @@ app_id    |string |游戏id|必选
 channel_id   |string |渠道id|必选
 user_id   |string |用户id|必选
 login_token    |string |登陆凭证|必选
-sign    |string |签名|必选
+sign    |string |签名|必选 
 ####<span id="3.5">3.5返回格式</span>
 参数名|含义|
 | ------- |:--------:|
@@ -177,7 +177,7 @@ ret=-1, msg=’具体原因’
 	<br>
 	
 ####<span id="6.2">6.2签名生成示例</span>
-1.在未加入签名认证之前开发者向Gavegame服务器请求url参数详细信息为：
+1.在未加入签名认证之前开发者向Gavegame服务器请求url参数详细信息为： 
           
           app_id=100&channel_id=1&user_id=77&login_token=1231jsjfjlsf
           如果参数需要urlencode，请提前进行urlencode。
@@ -189,7 +189,7 @@ ret=-1, msg=’具体原因’
           
           
      
- 3.Sha1生成上述串的sign值，拼接在原url后： 
+ 3.Sha1生成上述串的sign值，拼接在原url后： (请求顺序与生成sing的顺序保存一致)
    
      http://server100.tiancigame.cn/api/server/check_user?app_id=100&channel_id=1&user_id=77&login_token=1231jsjfjlsf&sign=37d8afb33b07511d471cf11a5a740006e6b939a0
      
