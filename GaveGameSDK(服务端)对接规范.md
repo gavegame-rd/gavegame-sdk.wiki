@@ -141,7 +141,7 @@ ret状态码有3种，0为验证成功，-5000为请求格式错误，-5001为lo
 | -------  | ------- |:--------:| -----:|
 user_id   |string |用户id|必选
 product_id   |string |商品id|必选
-amount   |string |支付金额|必选
+amount   |string |支付金额（元）|必选
 sevenga_order_id  |string |Gavegame订单号|必选
 server_id    |string |区服id，创建订单时传入|必选
 game_extra    |string |创建订单时传入的extra字段|必选
