@@ -104,7 +104,7 @@ Request_url?参数1=值1&参数2=值2&….&参数n=值n，文本参数值需根�
 <br>
 	Gavegame服务器http请求成功时，返回为{‘ret’=>’状态码’, ‘data’=>’返回数据（json格式字符串）’}，ret状态码为0时表示结果正常，如有数据返回则在data中可以拿到；ret状态为非0时，根据状态码确定错误情况。
 ## <span id="title_3">3.Gavegame服务器查询接口</span>
-#### <span id="3.1">3.1 登录验证</span>
+#### <span id="3.1">3.1 登录验证(HTTP GET)</span>
 #### <span id="3.2">3.2 功能描述</span>
 检查用户登入时的login_token是否有效
 ####<span id="3.3">3.3 接口地址</span>
