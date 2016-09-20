@@ -453,6 +453,7 @@ PaymentHandler,支付回调：
 	request.setAmount(1f);//价格,float值
 	request.setCurrency("cny");
 	request.setGameUserId("游戏用户Id");
+        request.setGameUsername("游戏用户名称");
 	request.setGameExtra("extra");//透传字段
 	request.setServerId("服务器标识");
 	TivicloudPlatform.getInstance().getPaymentManager().requestPay(request,
