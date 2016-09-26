@@ -1,6 +1,10 @@
 
 注：所以接口都需按照要求接入（如有特殊情况，看情况而定来接入），channelID，appID 不要写固定值，在3.12，3.13 接口分别获取
 
+更新1.8.1-->1.9.0
+ 1.增加新浪微博登录和QQ登录
+ 2  增加了WebLoginActivity
+
 ###文档结构：
 [***1.概述***](GaveGameSDK(Android)接入指南#1.概述)<br>	
 [***2.环境搭建***](GaveGameSDK(Android)接入指南#2.环境搭建)<br>
@@ -79,21 +83,32 @@ gavegameSDK 是天赐之恒有限公司提供给游戏开发者用于将游戏�
 | READ_EXTERNAL_STORAGE | 用于强制更新模块| 
 
 ***配置Activity：***
-
-<font color=red>【V1.7.0 Change】有改动，请重新复制</font> 	
+  增加了WebLoginActivity
+<font color=red>【V1.9.0 Change】有改动，请重新复制</font> 	
 
 	
+       <!-- GaveGame SDK 配置项 -->
+        <activity
+            android:name="com.tivicloud.ui.SplashActivity"
+            android:configChanges="keyboardHidden|orientation|screenSize"
+            android:screenOrientation="landscape" >
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
         <activity
             android:name="com.tivicloud.ui.origin.OriginalLoginActivity"
             android:configChanges="keyboardHidden|orientation|screenSize"
-            android:theme="@style/tivic_dialog_activity">
-        </activity>
-        <activity
-            android:name="com.tivicloud.ui.authorize.AuthorizeActivity"
-            android:configChanges="keyboardHidden|orientation|screenSize" >
+            android:theme="@style/tivic_dialog_activity" >
         </activity>
         <activity
             android:name="com.tivicloud.ui.ExceptionActivity"
+            android:configChanges="keyboardHidden|orientation|screenSize" >
+        </activity>
+         <activity
+            android:name="com.tivicloud.ui.web.WebLoginActivity"
             android:configChanges="keyboardHidden|orientation|screenSize" >
         </activity>
         <activity
@@ -106,13 +121,12 @@ gavegameSDK 是天赐之恒有限公司提供给游戏开发者用于将游戏�
             android:configChanges="keyboardHidden|orientation|screenSize"
             android:theme="@style/tivic_dialog_activity" >
         </activity>
-       <activity
+        <activity
             android:name="com.tivicloud.ui.GrantActivity"
-            android:screenOrientation="landscape"
             android:configChanges="keyboardHidden|orientation|screenSize"
+            android:screenOrientation="landscape"
             android:theme="@style/tivic_dialog_activity" >
         </activity>
-        
 
         <service
             android:name="com.tivicloud.service.SuspensionWindowService"
@@ -125,17 +139,10 @@ gavegameSDK 是天赐之恒有限公司提供给游戏开发者用于将游戏�
             android:name="com.tivicloud.service.DownloadService"
             android:exported="false" >
         </service>
-		<service
+        <service
             android:name="com.tivicloud.service.StatService"
             android:exported="false" >
         </service>
-        <receiver
-            android:name="com.tivicloud.receiver.tivicloudReferrerReceiver"
-            android:exported="true" >
-            <intent-filter>
-                <action android:name="com.android.vending.INSTALL_REFERRER" />
-            </intent-filter>
-        </receiver>
 	
 ##### <span id="2.5">2.5 设置闪屏</span>
 
