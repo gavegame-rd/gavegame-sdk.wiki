@@ -109,6 +109,7 @@ gavegameSDK 是天赐之恒有限公司提供给游戏开发者用于将游戏�
             android:name="com.tivicloud.ui.ExceptionActivity"
             android:configChanges="keyboardHidden|orientation|screenSize" >
         </activity>
+    <!-- 1.9版本新增的Activity -->
          <activity
             android:name="com.tivicloud.ui.web.WebLoginActivity"
             android:configChanges="keyboardHidden|orientation|screenSize" >
