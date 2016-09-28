@@ -463,7 +463,7 @@ PaymentHandler,支付回调：
 	request.setProductName("商品名称");
 	request.setProductDescription("商品描述");
 	request.setAmount(1f);//价格,float值
-	request.setCurrency("cny");
+	request.setCurrency("cny");//传cny即可
 	request.setGameUserId("游戏用户Id");
       request.setGameUsername("游戏用户名称");
 	request.setGameExtra("extra");//透传字段
