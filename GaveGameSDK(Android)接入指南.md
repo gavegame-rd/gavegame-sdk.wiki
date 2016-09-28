@@ -455,10 +455,10 @@ PaymentHandler,支付回调：
   	   * onPaymentProcessing()                 支付处理中
    	   * onUserTokenUnavailable()              用户token验证失败
  	   * onServerError()                       服务器错误
-***3.9.2支付示例*** 
+***3.9.2支付示例*** （除开透传字段可以不需要，其他的字段必须按照下面的描述来传）
 	
 	PaymentManager.PaymentRequest request = new PaymentManager.PaymentRequest();
-	request.setProductId("商品ID");
+	request.setProductId("商品ID"); //必须传商品ID
 	request.setProductName("商品名称");
 	request.setProductDescription("商品描述");
 	request.setAmount(1f);//价格,float值
