@@ -469,7 +469,7 @@ PaymentHandler,支付回调：
 	request.setGameExtra("extra");//透传字段
 	request.setServerId("服务器标识");
         request.setCount(1); //商品数量 （不要传支付金额）
-	TivicloudPlatform.getInstance().getPaymentManager().requestPay(request,
+	TivicloudPlatform.getInstance().getPaymentManager().requestPay(MainActivity.this,request,
 	new PaymentHandler() {
 		@Override
 		protected void onPaymentSuccess(PaymentEvent event) {
