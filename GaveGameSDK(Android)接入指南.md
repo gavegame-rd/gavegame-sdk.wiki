@@ -219,12 +219,12 @@ gavegameSDK 是天赐之恒有限公司提供给游戏开发者用于将游戏�
 	<?xml version="1.0" encoding="utf-8"?>
 	<TivicloudSDK>
  	 <RunConfig
-    	 appId="Your AppId"
-     	 appKey="Your AppKey"
-     	 channelId="2" 
+    	 appId="Your AppId,分配的appid"
+     	 appKey="Your AppKey分配的appkey"
+     	 channelId="1" 
      	 extraSDK=""
      	 checkVersion="是否开启强制更新模式，true开启"
-     	 debug="是否开启调试模式，接入时请填入true开启"
+     	 debug="是否开启调试模式，接入时请填入true开启,线上环境请填写false"
      	 screenOrientation="若为横屏模式则设置为 LANDSCAPE"
      	 language="zh" />
 	</TivicloudSDK>
