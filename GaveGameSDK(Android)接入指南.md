@@ -403,6 +403,7 @@ gavegameSDK 是天赐之恒有限公司提供给游戏开发者用于将游戏�
 	info.setUserId("007");
 	info.setUsername("Ant");
 	info.setServerId("001");
+    info.setServerName("扬帆起航"); info.setUserLevel(9); 
 	TivicloudPlatform.getInstance().getUserManager().bindGameUserInfo(info);
 
 ***3.8.2 更新用户游戏信息***  （注意：在升级时候也需要调用一次次接口）
