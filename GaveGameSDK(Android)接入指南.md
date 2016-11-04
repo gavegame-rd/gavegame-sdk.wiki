@@ -391,7 +391,7 @@ gavegameSDK 是天赐之恒有限公司提供给游戏开发者用于将游戏�
 
 在玩家创建角色后调用，用户游戏信息实体类GameUserInfo:
  
- - GameUserInfo.setUserId(String) 设置游戏内用户ID
+ - GameUserInfo.setUserId(int) 设置游戏内用户ID
  - GameUserInfo.setUsername(String) 设置游戏内用户名
  - GameUserInfo.setServerId(String) 设置服务器Id
  - GameUserInfo.setServerName(String) 设置服务器名称
@@ -409,7 +409,7 @@ gavegameSDK 是天赐之恒有限公司提供给游戏开发者用于将游戏�
 
 在玩家进入游戏后调用，用户游戏信息实体类GameUserInfo:
 
- - GameUserInfo.setUserId(String) 设置游戏内用户ID
+ - GameUserInfo.setUserId(int) 设置游戏内用户ID
  - GameUserInfo.setUsername(String) 设置游戏内用户名
  - GameUserInfo.setServerId(String) 设置服务器Id
  - GameUserInfo.setServerName(String) 设置服务器名称
