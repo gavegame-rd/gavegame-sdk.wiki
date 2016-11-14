@@ -275,8 +275,9 @@ gavegameSDK 是天赐之恒有限公司提供给游戏开发者用于将游戏�
 	super.onStop();
 	}
 	@Override
-	protected void onDestroy() {
+	protected void onDestroy() { //在这里释放资源
 	TivicloudPlatform.release();
+	System.exit(1);
 	super.onDestroy();
 	}
 	@Override
@@ -502,8 +503,8 @@ PaymentHandler,支付回调：
 	TivicloudPlatform.getInstance().exit(Activity context, new ExitHandler() {
       @Override
       protected void onExit() {
-          // 执行退出逻辑    
-          finish();
+          // 执行退出逻辑，释放资源在onDestory（）里面进行操作 
+          finish(); 
       }
 
       @Override
