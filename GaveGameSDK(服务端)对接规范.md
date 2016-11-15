@@ -149,7 +149,7 @@ purchase_at   |string |用户支付时间，timestamp值，精确到秒|必选
 payment_type  |string |用户支付方式|必选
 sign |string |签名|必选（签名的计算的参数顺序，按照这个表格给的参数顺序拼接）
 
-<font color=red>请求生成sign的方式与游戏服务器请求时生成sign的方式相同。</font>
+<font color=red>注意：请求生成sign的方式与游戏服务器请求时生成sign的方式相同（即：签名的计算的参数顺序，按照这个表格给的参数顺序拼接）。</font>
 
 ####<span id="4.5">4.5返回格式</span>
 参数名|含义|
