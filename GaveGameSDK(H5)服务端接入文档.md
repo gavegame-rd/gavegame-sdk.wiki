@@ -6,7 +6,7 @@
 
 2.1 登陆
 
-![](https://ks3-cn-beijing.ksyun.com/gave-game/statics/doc/img/h5-user-login.png)
+
 
 说明：
 
@@ -78,10 +78,16 @@ http://CP登录回调?user_id=59921&login_token=563f5ba8c30baacda15f64bd87206127
 3.2 校验Token
 
 3.2.1 功能描述：校验用户login_token
+
 3.2.2 接口地址:
+
+```
      测试服地址：http://test.tiancigame.cn/api/server/check_user
      线上服地址：http://service.tiancigame.cn/api/server/check_user
+```
+
 3.2.3 请求方式：GET
+
 3.2.4 参数格式：
 
 |参数名|参数类型|参数说明|备注|
@@ -91,6 +97,79 @@ http://CP登录回调?user_id=59921&login_token=563f5ba8c30baacda15f64bd87206127
 |user_id	|string	|用户ID|	必选|
 |login_token	|string	|用户登录token|	必选|
 |sign	|string	|签名|	必选|
+
+app_id，channel_id均由gavegame提供，user_id，login_token由用户登录获得
+
+签名计算方法：
+
+（1）在未加入签名认证之前开发者向Gavegame服务器请求url参数详细信息为：
+
+      app_id=100&channel_id=1&user_id=77&login_token=1231jsjfjlsf
+如果参数需要urlencode，请提前进行urlencode。
+
+（2）在上述url最后追加secret_key：
+
+ app_id=100&channel_id=1&user_id=77&login_token=1231jsjfjlsf&secret_key=12312313131    
+
+（3）对（2）中生成的字符串做sha1，得到的值即为sign 
+     
+（4）将sign拼接在原url后： (请求顺序与生成sign的顺序保存一致)
+
+ http://service.tiancigame.cn/api/server/check_user?app_id=100&channel_id=1&user_id=77&login_token=1231jsjfjlsf&sign=37d8afb33b07511d471cf11a5a740006e6b939a0
+
+
+3.2.5 返回参数格式：
+
+|参数名|参数类型|参数说明|备注|
+|:-------------:|:-------------:|:-------------:|:-------------:|
+|ret|	int	|状态码	|必选|
+|msg|	string	|消息说明|必选|
+
+
+4.支付
+
+4.1 支付通知
+
+4.1.1 功能描述：用户支付完成通知游戏服务器
+
+4.1.2 接口地址：CP提供支付通知地址
+
+4.1.3 请求方式：GET
+
+4.1.4 参数格式：
+
+|参数名|参数类型|参数说明|备注|
+|:-------------:|:-------------:|:-------------:|:-------------:|
+|user_id	|string	|用户ID|	必选|
+|product_id	|string	|商品ID|	必选|
+|amount	float	|支付金额(元) |	必选|
+|sevenga_order_id |string|	gavegame订单号|	必选|
+|server_id	|string|	用户游戏区服ID|	必选|
+|game_extra	|string|	游戏透传信息|	必选|
+|payment_type	|string|	用户支付方式|	必选|
+|sign	|string|	签名|	必选|
+
+4.1.5 返回参数格式:
+
+|参数名|参数类型|参数说明|备注|
+|:-------------:|:-------------:|:-------------:|:-------------:|
+|ret|	int|	状态码|	必选|
+|msg|	string|	返回消息说明|	必选|
+
+
+游戏服务器收到支付通知后，要按照上述格式返回json数据
+
+成功完成该订单，ret=0，msg = 'OK'
+未完成订单，可能是订单号、用户id或商品id没找到 ret=-1, msg='具体原因'
+
+说明：
+
+为了防止Gavegame服务器重复通知带来给用户重复加钱，游戏服务器需要维护是否处理过该订单的状态。另外，当Gavegame服务器通知了已经处理过的订单时，仍按1成功完成该订单返回。 
+
+在游戏服务器返回异常的情况下，Gavegame服务器会间隔1分钟、10、30分钟、60分钟、120分钟、1天重试通知。
+
+
+
 
 
 
