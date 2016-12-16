@@ -7,7 +7,7 @@
 
 在网页中加载GAVEGAME_SDK 脚本文件
 
-http://
+http://test.tiancigame.cn/gavegame_sdk.min.js
 
 3.API说明及使用
 
