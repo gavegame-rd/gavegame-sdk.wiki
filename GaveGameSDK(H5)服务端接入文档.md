@@ -142,7 +142,7 @@ app_id，channel_id均由gavegame提供，user_id，login_token由用户登录�
 |:-------------:|:-------------:|:-------------:|:-------------:|
 |user_id	|string	|用户ID|	必选|
 |product_id	|string	|商品ID|	必选|
-|amount	float	|支付金额(元) |	必选|
+|amount		|float |支付金额(元) | 必选|
 |sevenga_order_id |string|	gavegame订单号|	必选|
 |server_id	|string|	用户游戏区服ID|	必选|
 |game_extra	|string|	游戏透传信息|	必选|
