@@ -6,7 +6,7 @@
 
 2.1 登陆
 
-
+![](https://ks3-cn-beijing.ksyun.com/gave-game/statics/doc/img/h5-user-login.png)
 
 说明：
 
