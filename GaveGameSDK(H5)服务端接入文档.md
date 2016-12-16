@@ -5,3 +5,92 @@
 2.基本流程
 
 2.1 登陆
+
+![](https://ks3-cn-beijing.ksyun.com/gave-game/statics/doc/img/h5-user-login.png)
+
+说明：
+
+（1）用户在web浏览器中点击进入游戏启动do_login
+
+（2）渠道服务器收到用户login请求后进行内部处理（注意：此时用户已经完成了对渠道端的登录授权），此时渠道根据登录回调url携带用户信息请求GaveGame服务器
+
+（3）GaveGame服务器收到渠道登录请求后，根据携带的参数到渠道服务器验证（有的渠道自行校验签名即可）
+
+（4）校验用户信息完成后，对用户信息进行入库操作
+
+（5）将用户信息二次封装，携带信息请求CP服务器
+
+（6）CP收到信息后，到GaveGame服务器校验
+
+（7）校验完成后，CP启动游戏，用户登录完成
+
+注意：
+（1）上述流程全部在渠道的web页面中进行，web页面中加载了渠道的js-sdk
+（2）游戏是内嵌在iframe框架中的
+
+
+2.2 支付
+
+![](https://ks3-cn-beijing.ksyun.com/gave-game/statics/doc/img/h5-user-pay.png)
+
+说明：
+
+（1）用户在h5游戏中点击登录，前端发起请求到CP后端创建订单
+
+（2）CP完成订单创建后，返回前端订单号等信息
+
+（3）CP前端向 GaveGame发起订单创建请求
+
+（4）GaveGame完成订单创建后返回前端GaveGame订单信息
+
+（5）前端JS封装信息调用渠道JS-SDK支付接口
+
+（6）启动支付，用户完成支付
+
+（7）支付完成后，同步返回前端页面支付结果
+
+（8）渠道服务器向GaveGame服务器发送支付收据
+
+（9）GaveGame服务器完成支付校验后想CP服务器发送支付结果
+
+（10）CP发货，支付流程结束
+
+3.API
+
+3.1 用户登录
+
+3.1.1 功能描述：用户通过渠道登录授权登录游戏
+
+3.1.2 接口地址：CP提供登录回调
+
+3.1.3 参数格式：
+
+|参数名|参数类型|参数说明|备注|
+|:-------------:|:-------------:|:-------------:|:-------------:|
+|user_id|string|用户ID|必选|
+|login_token|string|用户登录token|必选|
+
+3.1.4 示例：
+
+http://CP登录回调?user_id=59921&login_token=563f5ba8c30baacda15f64bd87206127
+
+
+3.2 校验Token
+
+3.2.1 功能描述：校验用户login_token
+3.2.2 接口地址:
+     测试服地址：http://test.tiancigame.cn/api/server/check_user
+     线上服地址：http://service.tiancigame.cn/api/server/check_user
+3.2.3 请求方式：GET
+3.2.4 参数格式：
+
+|参数名|参数类型|参数说明|备注|
+|:-------------:|:-------------:|:-------------:|:-------------:|
+|app_id	|string	|游戏ID	|必选|
+|channel_id	|string	|渠道ID|	必选|
+|user_id	|string	|用户ID|	必选|
+|login_token	|string	|用户登录token|	必选|
+|sign	|string	|签名|	必选|
+
+
+
