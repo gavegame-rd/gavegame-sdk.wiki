@@ -6,7 +6,7 @@
 
 2.1 登陆
 
-![](https://ks3-cn-beijing.ksyun.com/gave-game/statics/doc/img/h5-user-login.png)
+[[https://ks3-cn-beijing.ksyun.com/gave-game/statics/doc/img/h5-user-login.jpg]]
 
 说明：
 
@@ -31,7 +31,7 @@
 
 2.2 支付
 
-![](https://ks3-cn-beijing.ksyun.com/gave-game/statics/doc/img/h5-user-pay.png)
+![](https://ks3-cn-beijing.ksyun.com/gave-game/statics/doc/img/h5-user-pay.jpg)
 
 说明：
 
