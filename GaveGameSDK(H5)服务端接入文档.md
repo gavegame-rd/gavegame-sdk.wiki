@@ -69,10 +69,12 @@
 |:-------------:|:-------------:|:-------------:|:-------------:|
 |user_id|string|用户ID|必选|
 |login_token|string|用户登录token|必选|
+|channel_id|string|渠道ID|必选|
+|login_time|timestamp|用户登录时间戳|必选|
 
 3.1.4 示例：
 
-http://CP登录回调?user_id=59921&login_token=563f5ba8c30baacda15f64bd87206127
+http://CP登录回调?user_id=59921&login_token=563f5ba8c30baacda15f64bd87206127&channel_id=7001&timestamp=1480971668
 
 
 3.2 校验Token
