@@ -151,6 +151,9 @@ app_id，channel_id均由gavegame提供，user_id，login_token由用户登录�
 |payment_type	|string|	用户支付方式|	必选|
 |sign	|string|	签名|	必选|
 
+
+sign计算方法：将请求参数串(参数顺序按照表中参数顺序)与secret_key拼接生成待签名串，即：参数1=值1&参数2=值2&….&参数n=值n &secret_key=xxx，注意参数串就是最终发送的结果串，参数值需要进行urlencode，用sha1算出上述串的sha1值，得出的结果就是sign
+
 4.1.5 返回参数格式:
 
 |参数名|参数类型|参数说明|备注|
