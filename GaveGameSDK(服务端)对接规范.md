@@ -190,7 +190,7 @@ ret=-1, msg=’具体原因’
           
           
      
- 3.Sha1生成上述串的sign值，拼接在原url后： (请求顺序与生成sign的顺序保存一致)
+ 3.对上述字符串进行Sha1加密生成sign值，拼接在原url后： (请求顺序与生成sign的顺序保存一致)
    
      http://server100.service.tiancigame.cn/api/server/check_user?app_id=100&channel_id=1&user_id=77&login_token=1231jsjfjlsf&sign=37d8afb33b07511d471cf11a5a740006e6b939a0
      
