@@ -148,9 +148,11 @@ app_id，channel_id均由gavegame提供，user_id，login_token由用户登录�
 |sevenga_order_id |string|	gavegame订单号|	必选|
 |server_id	|string|	用户游戏区服ID|	必选|
 |game_extra	|string|	游戏透传信息|	必选|
+|purchase_at   |string |用户支付时间，timestamp值，精确到秒|必选
 |payment_type	|string|	用户支付方式|	必选|
 |sign	|string|	签名|	必选|
 
+签名中参数的顺序按照表格中的顺序添加
 
 sign计算方法：将请求参数串(参数顺序按照表中参数顺序)与secret_key拼接生成待签名串，即：参数1=值1&参数2=值2&….&参数n=值n &secret_key=xxx，注意参数串就是最终发送的结果串，参数值需要进行urlencode，用sha1算出上述串的sha1值，得出的结果就是sign
 
