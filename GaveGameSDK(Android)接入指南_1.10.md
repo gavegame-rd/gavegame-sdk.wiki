@@ -426,7 +426,7 @@ gavegameSDK 是天赐之恒有限公司提供给游戏开发者用于将游戏�
  
 ######1.10版本增加上传的数据
  - GameUserInfo.RoleCreateAt(String) 设置角色创建时间(时间戳的方式 单位：秒)
- - GameUserInfo.setType(String) 设置上传类型
+ - GameUserInfo.setType(String) 设置上传类型 （CreateRole(创建角色)  EnterServer(登录) LevelUp(升 级)  ChangeName(修改名字)）
  - GameUserInfo.setVipLevel(int) 设置vip等级
  
    ######下面字段根据需求选接
@@ -453,8 +453,8 @@ gavegameSDK 是天赐之恒有限公司提供给游戏开发者用于将游戏�
 	
 	info.setRoleCreateAt(1486548103);//角色创建时间
 	
-	info.setType("bind");  //bind绑定数据 // update  进入游戏 //levelUp 升级
-	
+	info.setType("CreateRole"); 
+		
 	info.setVipLevel(1); //vip等级
 	
 	/**
@@ -502,7 +502,7 @@ gavegameSDK 是天赐之恒有限公司提供给游戏开发者用于将游戏�
 ######1.10版本增加上传的数据
  
   - GameUserInfo.RoleCreateAt(String) 设置角色创建时间（时间戳的方式 单位：秒)
- - GameUserInfo.setType(String) 设置上传类型
+ - GameUserInfo.setType(String) 设置上传类型 （CreateRole(创建角色)  EnterServer(登录) LevelUp(升 级)  ChangeName(修改名字)）
  - GameUserInfo.setVipLevel(int) 设置vip等级
  
   ######下面字段根据需求选接
@@ -527,7 +527,7 @@ gavegameSDK 是天赐之恒有限公司提供给游戏开发者用于将游戏�
 	
 	info.setRoleCreateAt(1486548103);//角色创建时间
 	
-	info.setType("update");  //bind绑定数据 // update  进入游戏 //levelUp 升级
+	info.setType("EnterServer"); 
 	
 	info.setVipLevel(1); //vip等级
 		
@@ -578,7 +578,7 @@ gavegameSDK 是天赐之恒有限公司提供给游戏开发者用于将游戏�
  ######1.10版本增加上传的数据
  
  - GameUserInfo.RoleCreateAt(String) 设置角色创建时间(时间戳的方式 单位：秒)
- - GameUserInfo.setType(String) 设置上传类型
+ - GameUserInfo.setType(String) 设置上传类型 （CreateRole(创建角色)  EnterServer(登录) LevelUp(升 级)  ChangeName(修改名字)）
  - GameUserInfo.setVipLevel(int) 设置vip等级
  
 ######下面字段根据需求选接
@@ -603,8 +603,84 @@ gavegameSDK 是天赐之恒有限公司提供给游戏开发者用于将游戏�
 	
 	info.setRoleCreateAt(1486548103);//角色创建时间
 		
-	info.setType("levelUp");  //bind绑定数据 // update  进入游戏 //levelUp 升级
+	info.setType("LevelUp"); 
+		
+	info.setVipLevel(1); //vip等级
+	/**
+	* 选填信息
+	 */
+	 
+	info.setProfessionRoleId("法师123"); //职业称号ID 
 	
+	info.setProfessionRoleName("法师");  // 职业称号
+	
+	info.setPower("100"); // 战力值 
+	
+	info.setPartyId("0"); // 公会ID 
+	
+	info.setPartyName("公会");   // 公会名称
+		//账号余额  游戏币可以设置多种  
+		//balanceid    货币 ID    1
+		//balancename  货币名称    钢材 
+		//balancenum   货币数额   100
+	     HashMap<String, BalaceInfo> balaceInfo=new HashMap<String, BalaceInfo>();
+	     
+		 balaceInfo.put("balaceInfo",new BalaceInfo("1", "钢材", "100"));
+		 
+		 balaceInfo.put("balaceInfo2",new BalaceInfo("2", "石油", "100"));
+		 
+	info.setBalance(balaceInfsso);
+		//扩展字段
+		HashMap<String, String> ExtraData=new HashMap<String, String>();
+		
+		ExtraData.put("ExtraData", "ExtraData");
+		
+	info.setExtraData(ExtraData);
+
+	TivicloudPlatform.getInstance().getUserManager().updateGameUserInfo(info);
+	
+	
+	
+	***3.8.4 修改角色名称游戏信息上传***
+
+在玩家升级时调用，用户游戏信息实体类GameUserInfo:
+
+ - GameUserInfo.setUserId(String) 设置游戏内用户ID
+ - GameUserInfo.setUsername(String) 设置游戏内用户名
+ - GameUserInfo.setServerId(String) 设置服务器Id
+ - GameUserInfo.setServerName(String) 设置服务器名称
+ - GameUserInfo.setUserLevel(int) 设置玩家等级
+ 
+ ######1.10版本增加上传的数据
+ 
+ - GameUserInfo.RoleCreateAt(String) 设置角色创建时间(时间戳的方式 单位：秒)
+ - GameUserInfo.setType(String) 设置上传类型 （CreateRole(创建角色)  EnterServer(登录) LevelUp(升 级)  ChangeName(修改名字)）
+ - GameUserInfo.setVipLevel(int) 设置vip等级
+ 
+######下面字段根据需求选接
+  
+ - GameUserInfo.setProfessionRoleId(String) 设置职业称号ID 
+ - GameUserInfo.setProfessionRoleName(String) 设置职业称号
+ - GameUserInfo.setPower(String) 设置战力值 
+ - GameUserInfo.setPartyId(String) 设置公会ID
+ - GameUserInfo.setPartyName(String) 公会名称
+ - GameUserInfo.setBalance(HashMap) 设置游戏币可以设置多种 
+ - GameUserInfo.setExtraData(HashMap) 设置扩展字段
+ 
+ 升级用户游戏信息上传：
+ 
+ 	GameUserInfo info = new GameUserInfo();
+ 	
+	info.setUserId("007");
+	
+	info.setUsername("Ant");
+	
+	info.setServerId("001");
+	
+	info.setRoleCreateAt(1486548103);//角色创建时间
+		
+	info.setType("ChangeName"); 
+		
 	info.setVipLevel(1); //vip等级
 	/**
 	* 选填信息
