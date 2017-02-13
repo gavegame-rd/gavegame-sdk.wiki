@@ -413,7 +413,9 @@ gavegameSDK 是天赐之恒有限公司提供给游戏开发者用于将游戏�
 ##### <span id="3.8">3.8 用户游戏信息上传接口</span>
  <font color=red>【V1.10.0 Change】请务必重新接入</font>
   
-***3.8.1 绑定用户游戏信息（注意：在第一次创建角色时和修改角色名字的调用此接口）***
+***3.8.1 绑定用户游戏信息（注意：在第一次创建角色时调用此接口）***
+
+TivicloudPlatform.getInstance().getUserManager().**bindGameUserInfo**(info);
 
 在玩家创建角色后调用，用户游戏信息实体类GameUserInfo:
  
@@ -426,7 +428,7 @@ gavegameSDK 是天赐之恒有限公司提供给游戏开发者用于将游戏�
  
 ######1.10版本增加上传的数据
  - GameUserInfo.RoleCreateAt(String) 设置角色创建时间(时间戳的方式 单位：秒)
- - GameUserInfo.setType(String) 设置上传类型 （CreateRole(创建角色)  EnterServer(登录) LevelUp(升 级)  ChangeName(修改名字)）
+ - GameUserInfo.setType(String) 绑定角色时默认传入 "CreateRole"
  - GameUserInfo.setVipLevel(int) 设置vip等级
  
    ######下面字段根据需求选接
@@ -445,6 +447,8 @@ gavegameSDK 是天赐之恒有限公司提供给游戏开发者用于将游戏�
  
  	GameUserInfo info = new GameUserInfo();
  	
+ 	// 以下信息必须接入
+ 	
 	info.setUserId("007");
 	
 	info.setUsername("Ant");
@@ -457,10 +461,8 @@ gavegameSDK 是天赐之恒有限公司提供给游戏开发者用于将游戏�
 		
 	info.setVipLevel(1); //vip等级
 	
-	/**
-	* 选填信息
-	 */
-	 
+	// 以下信息选择接入
+	
 	info.setProfessionRoleId("法师123"); //职业称号ID 
 	
 	info.setProfessionRoleName("法师");  // 职业称号
@@ -471,249 +473,53 @@ gavegameSDK 是天赐之恒有限公司提供给游戏开发者用于将游戏�
 	
 	info.setPartyName("公会");   // 公会名称
 	
-		//账号余额  游戏币可以设置多种  
-		//balanceid    货币 ID    1
-		//balancename  货币名称    钢材 
-		//balancenum   货币数额   100
-	     HashMap<String, BalaceInfo> balaceInfo=new HashMap<String, BalaceInfo>();
+	BalanceInfo //货币信息对象
+	BalaceInfo(String balanceID, String balanceName, String balanceNum)//货币信息对象初始化
+	
+	//balanceID    货币唯一标识   1
+	//balanceName  货币名称      钢材 
+	//balanceNum   货币数量      100
+	
+	//可传入多种货币
+	HashMap<String, BalaceInfo> balaceInfo=new HashMap<String, BalaceInfo>();
 	     
-		 balaceInfo.put("balaceInfo",new BalaceInfo("1", "钢材", "100"));
+	balaceInfo.put("balaceInfo",new BalaceInfo("1", "钢材", "100"));
 		 
-		 balaceInfo.put("balaceInfo2",new BalaceInfo("2", "石油", "100"));
+    balaceInfo.put("balaceInfo2",new BalaceInfo("2", "石油", "100"));
 		 
-	info.setBalance(balaceInfsso);
-		//扩展字段
-		HashMap<String, String> ExtraData=new HashMap<String, String>();
-		ExtraData.put("ExtraData", "ExtraData");
+	info.setBalance(balaceInfo);
+	// 设置货币信息
+	
+	// 扩展字段(保留)
+	HashMap<String, String> map=new HashMap<String, String>();
+		
+	map.put("保留1", "保留信息1");
+	map.put("保留2", "保留信息2");
 		
 	info.setExtraData(ExtraData);
-	TivicloudPlatform.getInstance().getUserManager().bindGameUserInfo(info);
+	//设置扩展字段
+    TivicloudPlatform.getInstance().getUserManager().bindGameUserInfo(info);
+    // 绑定用户信息
+    
+	
 
 ***3.8.2 更新用户游戏信息***
 
-在玩家进入游戏后调用，用户游戏信息实体类GameUserInfo:
+TivicloudPlatform.getInstance().getUserManager().**updateGameUserInfo**(info);
 
- - GameUserInfo.setUserId(String) 设置游戏内用户ID
- - GameUserInfo.setUsername(String) 设置游戏内用户名
- - GameUserInfo.setServerId(String) 设置服务器Id
- - GameUserInfo.setServerName(String) 设置服务器名称
- - GameUserInfo.setUserLevel(int) 设置玩家等级
- 
-######1.10版本增加上传的数据
- 
-  - GameUserInfo.RoleCreateAt(String) 设置角色创建时间（时间戳的方式 单位：秒)
- - GameUserInfo.setType(String) 设置上传类型 （CreateRole(创建角色)  EnterServer(登录) LevelUp(升 级)  ChangeName(修改名字)）
- - GameUserInfo.setVipLevel(int) 设置vip等级
- 
-  ######下面字段根据需求选接
-  
- - GameUserInfo.setProfessionRoleId(String) 设置职业称号ID 
- - GameUserInfo.setProfessionRoleName(String) 设置职业称号
- - GameUserInfo.setPower(String) 设置战力值 
- - GameUserInfo.setPartyId(String) 设置公会ID
- - GameUserInfo.setPartyName(String) 公会名称
- - GameUserInfo.setBalance(HashMap) 设置游戏币可以设置多种 
- - GameUserInfo.setExtraData(HashMap) 设置扩展字段
- 
- 更新用户游戏信息接口：
- 
- 	GameUserInfo info = new GameUserInfo();
- 	
-	info.setUserId("007");
-	
-	info.setUsername("Ant");
-	
-	info.setServerId("001");
-	
-	info.setRoleCreateAt(1486548103);//角色创建时间
-	
-	info.setType("EnterServer"); 
-	
-	info.setVipLevel(1); //vip等级
-		
-	/**
-	* 选填信息
-	 */
-	 
-	info.setProfessionRoleId("法师123"); //职业称号ID 
-	
-	info.setProfessionRoleName("法师");  // 职业称号
-	
-	info.setPower("100"); // 战力值 
-	
-	info.setPartyId("0"); // 公会ID 
-	
-	info.setPartyName("公会");   // 公会名称
-		//账号余额  游戏币可以设置多种  
-		//balanceid    货币 ID    1
-		//balancename  货币名称    钢材 
-		//balancenum   货币数额   100
-	     HashMap<String, BalaceInfo> balaceInfo=new HashMap<String, BalaceInfo>();
-	     
-		 balaceInfo.put("balaceInfo",new BalaceInfo("1", "钢材", "100"));
-		 
-		 balaceInfo.put("balaceInfo2",new BalaceInfo("2", "石油", "100"));
-		 
-	info.setBalance(balaceInfsso);
-		//扩展字段
-		HashMap<String, String> ExtraData=new HashMap<String, String>();
-		
-		ExtraData.put("ExtraData", "ExtraData");
-		
-	info.setExtraData(ExtraData);
+在玩家进入游戏后调用，用户游戏信息实体类GameUserInfo同绑定角色信息
 
-	TivicloudPlatform.getInstance().getUserManager().updateGameUserInfo(info);
- 	
+<font color=red>需要区分三种状态，分别在玩家进入对应状态时调用</font>
 
-***3.8.3 升级用户游戏信息上传***
+1 "EnterServer" 进入区服
+ 
+2 "LevelUp" 升级  
 
-在玩家升级时调用，用户游戏信息实体类GameUserInfo:
+3 "ChangeName" 修改名字
 
- - GameUserInfo.setUserId(String) 设置游戏内用户ID
- - GameUserInfo.setUsername(String) 设置游戏内用户名
- - GameUserInfo.setServerId(String) 设置服务器Id
- - GameUserInfo.setServerName(String) 设置服务器名称
- - GameUserInfo.setUserLevel(int) 设置玩家等级
- 
- ######1.10版本增加上传的数据
- 
- - GameUserInfo.RoleCreateAt(String) 设置角色创建时间(时间戳的方式 单位：秒)
- - GameUserInfo.setType(String) 设置上传类型 （CreateRole(创建角色)  EnterServer(登录) LevelUp(升 级)  ChangeName(修改名字)）
- - GameUserInfo.setVipLevel(int) 设置vip等级
- 
-######下面字段根据需求选接
-  
- - GameUserInfo.setProfessionRoleId(String) 设置职业称号ID 
- - GameUserInfo.setProfessionRoleName(String) 设置职业称号
- - GameUserInfo.setPower(String) 设置战力值 
- - GameUserInfo.setPartyId(String) 设置公会ID
- - GameUserInfo.setPartyName(String) 公会名称
- - GameUserInfo.setBalance(HashMap) 设置游戏币可以设置多种 
- - GameUserInfo.setExtraData(HashMap) 设置扩展字段
- 
- 升级用户游戏信息上传：
- 
- 	GameUserInfo info = new GameUserInfo();
- 	
-	info.setUserId("007");
-	
-	info.setUsername("Ant");
-	
-	info.setServerId("001");
-	
-	info.setRoleCreateAt(1486548103);//角色创建时间
-		
-	info.setType("LevelUp"); 
-		
-	info.setVipLevel(1); //vip等级
-	/**
-	* 选填信息
-	 */
-	 
-	info.setProfessionRoleId("法师123"); //职业称号ID 
-	
-	info.setProfessionRoleName("法师");  // 职业称号
-	
-	info.setPower("100"); // 战力值 
-	
-	info.setPartyId("0"); // 公会ID 
-	
-	info.setPartyName("公会");   // 公会名称
-		//账号余额  游戏币可以设置多种  
-		//balanceid    货币 ID    1
-		//balancename  货币名称    钢材 
-		//balancenum   货币数额   100
-	     HashMap<String, BalaceInfo> balaceInfo=new HashMap<String, BalaceInfo>();
-	     
-		 balaceInfo.put("balaceInfo",new BalaceInfo("1", "钢材", "100"));
-		 
-		 balaceInfo.put("balaceInfo2",new BalaceInfo("2", "石油", "100"));
-		 
-	info.setBalance(balaceInfsso);
-		//扩展字段
-		HashMap<String, String> ExtraData=new HashMap<String, String>();
-		
-		ExtraData.put("ExtraData", "ExtraData");
-		
-	info.setExtraData(ExtraData);
+GameUserInfo.setType(String) 
 
-	TivicloudPlatform.getInstance().getUserManager().updateGameUserInfo(info);
-	
-	
-	
-	***3.8.4 修改角色名称游戏信息上传***
 
-在玩家升级时调用，用户游戏信息实体类GameUserInfo:
-
- - GameUserInfo.setUserId(String) 设置游戏内用户ID
- - GameUserInfo.setUsername(String) 设置游戏内用户名
- - GameUserInfo.setServerId(String) 设置服务器Id
- - GameUserInfo.setServerName(String) 设置服务器名称
- - GameUserInfo.setUserLevel(int) 设置玩家等级
- 
- ######1.10版本增加上传的数据
- 
- - GameUserInfo.RoleCreateAt(String) 设置角色创建时间(时间戳的方式 单位：秒)
- - GameUserInfo.setType(String) 设置上传类型 （CreateRole(创建角色)  EnterServer(登录) LevelUp(升 级)  ChangeName(修改名字)）
- - GameUserInfo.setVipLevel(int) 设置vip等级
- 
-######下面字段根据需求选接
-  
- - GameUserInfo.setProfessionRoleId(String) 设置职业称号ID 
- - GameUserInfo.setProfessionRoleName(String) 设置职业称号
- - GameUserInfo.setPower(String) 设置战力值 
- - GameUserInfo.setPartyId(String) 设置公会ID
- - GameUserInfo.setPartyName(String) 公会名称
- - GameUserInfo.setBalance(HashMap) 设置游戏币可以设置多种 
- - GameUserInfo.setExtraData(HashMap) 设置扩展字段
- 
- 升级用户游戏信息上传：
- 
- 	GameUserInfo info = new GameUserInfo();
- 	
-	info.setUserId("007");
-	
-	info.setUsername("Ant");
-	
-	info.setServerId("001");
-	
-	info.setRoleCreateAt(1486548103);//角色创建时间
-		
-	info.setType("ChangeName"); 
-		
-	info.setVipLevel(1); //vip等级
-	/**
-	* 选填信息
-	 */
-	 
-	info.setProfessionRoleId("法师123"); //职业称号ID 
-	
-	info.setProfessionRoleName("法师");  // 职业称号
-	
-	info.setPower("100"); // 战力值 
-	
-	info.setPartyId("0"); // 公会ID 
-	
-	info.setPartyName("公会");   // 公会名称
-		//账号余额  游戏币可以设置多种  
-		//balanceid    货币 ID    1
-		//balancename  货币名称    钢材 
-		//balancenum   货币数额   100
-	     HashMap<String, BalaceInfo> balaceInfo=new HashMap<String, BalaceInfo>();
-	     
-		 balaceInfo.put("balaceInfo",new BalaceInfo("1", "钢材", "100"));
-		 
-		 balaceInfo.put("balaceInfo2",new BalaceInfo("2", "石油", "100"));
-		 
-	info.setBalance(balaceInfsso);
-		//扩展字段
-		HashMap<String, String> ExtraData=new HashMap<String, String>();
-		
-		ExtraData.put("ExtraData", "ExtraData");
-		
-	info.setExtraData(ExtraData);
-
-	TivicloudPlatform.getInstance().getUserManager().updateGameUserInfo(info);
 
 ##### <span id="3.9">3.9 支付接口</span>
 
