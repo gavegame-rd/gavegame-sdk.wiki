@@ -425,7 +425,7 @@ gavegameSDK 是天赐之恒有限公司提供给游戏开发者用于将游戏�
  
  
 ######1.10版本增加上传的数据
- - GameUserInfo.RoleCreateAt(String) 设置角色创建时间(单位：秒)
+ - GameUserInfo.RoleCreateAt(String) 设置角色创建时间(时间戳的方式 单位：秒)
  - GameUserInfo.setType(String) 设置上传类型
  - GameUserInfo.setVipLevel(int) 设置vip等级
  
@@ -501,7 +501,7 @@ gavegameSDK 是天赐之恒有限公司提供给游戏开发者用于将游戏�
  
 ######1.10版本增加上传的数据
  
-  - GameUserInfo.RoleCreateAt(String) 设置角色创建时间(单位：秒)
+  - GameUserInfo.RoleCreateAt(String) 设置角色创建时间（时间戳的方式 单位：秒)
  - GameUserInfo.setType(String) 设置上传类型
  - GameUserInfo.setVipLevel(int) 设置vip等级
  
@@ -577,7 +577,7 @@ gavegameSDK 是天赐之恒有限公司提供给游戏开发者用于将游戏�
  
  ######1.10版本增加上传的数据
  
- - GameUserInfo.RoleCreateAt(String) 设置角色创建时间(单位：秒)
+ - GameUserInfo.RoleCreateAt(String) 设置角色创建时间(时间戳的方式 单位：秒)
  - GameUserInfo.setType(String) 设置上传类型
  - GameUserInfo.setVipLevel(int) 设置vip等级
  
