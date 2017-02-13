@@ -507,7 +507,7 @@ TivicloudPlatform.getInstance().getUserManager().**bindGameUserInfo**(info);
 
 TivicloudPlatform.getInstance().getUserManager().**updateGameUserInfo**(info);
 
-在玩家进入游戏后调用，用户游戏信息实体类GameUserInfo同绑定角色信息
+在玩家进入游戏后调用，用户游戏信息实体类GameUserInfo同3.8.1绑定角色信息描述
 
 <font color=red>需要区分三种状态，分别在玩家进入对应状态时调用</font>
 
