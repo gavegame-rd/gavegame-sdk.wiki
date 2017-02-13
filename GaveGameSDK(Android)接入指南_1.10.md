@@ -346,7 +346,7 @@ gavegameSDK 是天赐之恒有限公司提供给游戏开发者用于将游戏�
 		}
 		//1.10版本新添加的方法
 		@Override
-		protected void onTPLoginFailed() {
+		protected void onTPLoginFailed(String reason) {
 		 //reason 透传三方渠道信息。
 		}
 	});
