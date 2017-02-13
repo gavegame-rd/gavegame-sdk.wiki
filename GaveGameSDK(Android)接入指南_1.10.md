@@ -424,16 +424,16 @@ gavegameSDK 是天赐之恒有限公司提供给游戏开发者用于将游戏�
  - GameUserInfo.setUserLevel(int) 设置玩家等级
  
 ######1.10版本增加上传的数据
- - GameUserInfo.RoleCreateAt(int) 设置玩家等级
- - GameUserInfo.setType(String) 设置玩家等级
- - GameUserInfo.setVipLevel(int) 设置玩家等级
- - GameUserInfo.setProfessionRoleId(String) 设置玩家等级
- - GameUserInfo.setProfessionRoleName(String) 设置玩家等级
- - GameUserInfo.setPower(String) 设置玩家等级
- - GameUserInfo.setPartyId(String) 设置玩家等级
- - GameUserInfo.setPartyName(String) 设置玩家等级
- - GameUserInfo.setBalance(HashMap) 设置玩家等级
- - GameUserInfo.setExtraData(HashMap) 设置玩家等级
+ - GameUserInfo.RoleCreateAt(int) 设置角色创建时间
+ - GameUserInfo.setType(String) 设置上传类型
+ - GameUserInfo.setVipLevel(int) 设置vip等级
+ - GameUserInfo.setProfessionRoleId(String) 设置职业称号ID 
+ - GameUserInfo.setProfessionRoleName(String) 设置职业称号
+ - GameUserInfo.setPower(String) 设置战力值 
+ - GameUserInfo.setPartyId(String) 设置公会ID
+ - GameUserInfo.setPartyName(String) 公会名称
+ - GameUserInfo.setBalance(HashMap) 设置游戏币可以设置多种 
+ - GameUserInfo.setExtraData(HashMap) 设置扩展字段
   
  
  
@@ -478,16 +478,16 @@ gavegameSDK 是天赐之恒有限公司提供给游戏开发者用于将游戏�
  - GameUserInfo.setServerName(String) 设置服务器名称
  - GameUserInfo.setUserLevel(int) 设置玩家等级
  ######1.10版本增加上传的数据
- - GameUserInfo.RoleCreateAt(int) 设置玩家等级
- - GameUserInfo.setType(String) 设置玩家等级
- - GameUserInfo.setVipLevel(int) 设置玩家等级
- - GameUserInfo.setProfessionRoleId(String) 设置玩家等级
- - GameUserInfo.setProfessionRoleName(String) 设置玩家等级
- - GameUserInfo.setPower(String) 设置玩家等级
- - GameUserInfo.setPartyId(String) 设置玩家等级
- - GameUserInfo.setPartyName(String) 设置玩家等级
- - GameUserInfo.setBalance(HashMap) 设置玩家等级
- - GameUserInfo.setExtraData(HashMap) 设置玩家等级
+  - GameUserInfo.RoleCreateAt(int) 设置角色创建时间
+ - GameUserInfo.setType(String) 设置上传类型
+ - GameUserInfo.setVipLevel(int) 设置vip等级
+ - GameUserInfo.setProfessionRoleId(String) 设置职业称号ID 
+ - GameUserInfo.setProfessionRoleName(String) 设置职业称号
+ - GameUserInfo.setPower(String) 设置战力值 
+ - GameUserInfo.setPartyId(String) 设置公会ID
+ - GameUserInfo.setPartyName(String) 公会名称
+ - GameUserInfo.setBalance(HashMap) 设置游戏币可以设置多种 
+ - GameUserInfo.setExtraData(HashMap) 设置扩展字段
  
  更新用户游戏信息接口：
  
@@ -532,16 +532,16 @@ gavegameSDK 是天赐之恒有限公司提供给游戏开发者用于将游戏�
  - GameUserInfo.setServerName(String) 设置服务器名称
  - GameUserInfo.setUserLevel(int) 设置玩家等级
  ######1.10版本增加上传的数据
- - GameUserInfo.RoleCreateAt(int) 设置玩家等级
- - GameUserInfo.setType(String) 设置玩家等级
- - GameUserInfo.setVipLevel(int) 设置玩家等级
- - GameUserInfo.setProfessionRoleId(String) 设置玩家等级
- - GameUserInfo.setProfessionRoleName(String) 设置玩家等级
- - GameUserInfo.setPower(String) 设置玩家等级
- - GameUserInfo.setPartyId(String) 设置玩家等级
- - GameUserInfo.setPartyName(String) 设置玩家等级
- - GameUserInfo.setBalance(HashMap) 设置玩家等级
- - GameUserInfo.setExtraData(HashMap) 设置玩家等级
+ - GameUserInfo.RoleCreateAt(int) 设置角色创建时间
+ - GameUserInfo.setType(String) 设置上传类型
+ - GameUserInfo.setVipLevel(int) 设置vip等级
+ - GameUserInfo.setProfessionRoleId(String) 设置职业称号ID 
+ - GameUserInfo.setProfessionRoleName(String) 设置职业称号
+ - GameUserInfo.setPower(String) 设置战力值 
+ - GameUserInfo.setPartyId(String) 设置公会ID
+ - GameUserInfo.setPartyName(String) 公会名称
+ - GameUserInfo.setBalance(HashMap) 设置游戏币可以设置多种 
+ - GameUserInfo.setExtraData(HashMap) 设置扩展字段
  
  升级用户游戏信息上传：
  
