@@ -486,20 +486,21 @@ TivicloudPlatform.getInstance().getUserManager().**bindGameUserInfo**(info);
 	balaceInfo.put("balaceInfo",new BalaceInfo("1", "钢材", "100"));
 		 
     balaceInfo.put("balaceInfo2",new BalaceInfo("2", "石油", "100"));
-		 
+    
+	// 设置货币信息	 
 	info.setBalance(balaceInfo);
-	// 设置货币信息
 	
 	// 扩展字段(保留)
 	HashMap<String, String> map=new HashMap<String, String>();
 		
 	map.put("保留1", "保留信息1");
 	map.put("保留2", "保留信息2");
-		
-	info.setExtraData(ExtraData);
+	
 	//设置扩展字段
-    TivicloudPlatform.getInstance().getUserManager().bindGameUserInfo(info);
-    // 绑定用户信息
+	info.setExtraData(ExtraData);
+	
+    // 绑定用户信息 TivicloudPlatform.getInstance().getUserManager().bindGameUserInfo(info);
+   
     
 	
 
