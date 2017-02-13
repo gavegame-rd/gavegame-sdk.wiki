@@ -423,10 +423,14 @@ gavegameSDK 是天赐之恒有限公司提供给游戏开发者用于将游戏�
  - GameUserInfo.setServerName(String) 设置服务器名称
  - GameUserInfo.setUserLevel(int) 设置玩家等级
  
+ 
 ######1.10版本增加上传的数据
  - GameUserInfo.RoleCreateAt(int) 设置角色创建时间
  - GameUserInfo.setType(String) 设置上传类型
  - GameUserInfo.setVipLevel(int) 设置vip等级
+ 
+   ######下面字段根据需求选接
+   
  - GameUserInfo.setProfessionRoleId(String) 设置职业称号ID 
  - GameUserInfo.setProfessionRoleName(String) 设置职业称号
  - GameUserInfo.setPower(String) 设置战力值 
@@ -494,10 +498,12 @@ gavegameSDK 是天赐之恒有限公司提供给游戏开发者用于将游戏�
  - GameUserInfo.setServerId(String) 设置服务器Id
  - GameUserInfo.setServerName(String) 设置服务器名称
  - GameUserInfo.setUserLevel(int) 设置玩家等级
+ 
  ######1.10版本增加上传的数据
   - GameUserInfo.RoleCreateAt(int) 设置角色创建时间
  - GameUserInfo.setType(String) 设置上传类型
  - GameUserInfo.setVipLevel(int) 设置vip等级
+  ######下面字段根据需求选接
  - GameUserInfo.setProfessionRoleId(String) 设置职业称号ID 
  - GameUserInfo.setProfessionRoleName(String) 设置职业称号
  - GameUserInfo.setPower(String) 设置战力值 
@@ -565,10 +571,15 @@ gavegameSDK 是天赐之恒有限公司提供给游戏开发者用于将游戏�
  - GameUserInfo.setServerId(String) 设置服务器Id
  - GameUserInfo.setServerName(String) 设置服务器名称
  - GameUserInfo.setUserLevel(int) 设置玩家等级
+ 
  ######1.10版本增加上传的数据
+ 
  - GameUserInfo.RoleCreateAt(int) 设置角色创建时间
  - GameUserInfo.setType(String) 设置上传类型
  - GameUserInfo.setVipLevel(int) 设置vip等级
+ 
+######下面字段根据需求选接
+  
  - GameUserInfo.setProfessionRoleId(String) 设置职业称号ID 
  - GameUserInfo.setProfessionRoleName(String) 设置职业称号
  - GameUserInfo.setPower(String) 设置战力值 
