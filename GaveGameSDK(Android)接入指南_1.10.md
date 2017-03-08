@@ -427,7 +427,7 @@ TivicloudPlatform.getInstance().getUserManager().**bindGameUserInfo**(info);
  
  
 ######1.10版本增加上传的数据
- - GameUserInfo.RoleCreateAt(String) 设置角色创建时间(时间戳的方式 单位：秒) 获取服务器存储的时间，不可用手机本地时间 
+ - GameUserInfo.setRoleCreateAt(String) 设置角色创建时间(时间戳的方式 单位：秒) 获取服务器存储的时间，不可用手机本地时间 
  - GameUserInfo.setType(String) 绑定角色时默认传入 "CreateRole"
  - GameUserInfo.setVipLevel(int) 设置vip等级
  
