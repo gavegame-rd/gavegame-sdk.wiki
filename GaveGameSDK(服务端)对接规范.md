@@ -72,6 +72,7 @@ Gavegame服务器与支付渠道验证订单完成后，会使用游戏方提供
  ![mulv_3](pic/pic3.png)
  
 ### <span id="2.3">2.3获取数据接口格式</span>
+
 【调用方式】
 <br> 
  数据通过HTTP GET方式传输到接口地址
@@ -106,9 +107,13 @@ Request_url?参数1=值1&参数2=值2&….&参数n=值n，文本参数值需根�
 <br>
 	Gavegame服务器http请求成功时，返回为{‘ret’=>’状态码’, ‘data’=>’返回数据（json格式字符串）’}，ret状态码为0时表示结果正常，如有数据返回则在data中可以拿到；ret状态为非0时，根据状态码确定错误情况。
 ## <span id="title_3">3.Gavegame服务器查询接口</span>
+
 #### <span id="3.1">3.1 登录验证(HTTP GET)</span>
+
 #### <span id="3.2">3.2 功能描述</span>
+
 检查用户登入时的login_token是否有效
+
 ####<span id="3.3">3.3 接口地址</span>
 
 <br>
@@ -116,6 +121,7 @@ Request_url?参数1=值1&参数2=值2&….&参数n=值n，文本参数值需根�
     正式：http://server+app_id.service.tiancigame.cn/api/server/check_user
 
     测试：http://test.tiancigame.cn/api/server/check_user
+    
 ####<span id="3.4">3.4 传入参数格式</span>
 参数名| 参数类型| 参数说明 | 备注|
 | -------  | ------- |:--------:| -----:|
@@ -124,6 +130,7 @@ channel_id   |string |渠道id|必选
 user_id   |string |用户id|必选
 login_token    |string |登陆凭证|必选
 sign    |string |签名|必选 
+
 ####<span id="3.5">3.5返回格式</span>
 参数名|含义|
 | ------- |:--------:|
@@ -131,13 +138,18 @@ ret  |状态码
 data  |数据
 ####<span id="3.6">3.6返回数据说明</span>
 ret状态码有3种，0为验证成功，-5000为请求格式错误，-5001为login_token无效
+
 ## <span id="title_4">4.Gavegame服务器通知接口
 </span>
+
 ####<span id="4.1">4.1支付结果通知</span>
+
 ####<span id="4.2">4.2功能描述</span>
 通知游戏服务器用户订单完成。
+
 ####<span id="4.3">4.3接口地址(Http GET)</span>
 游戏服务器需要提供一个回调url供Gavegame服务器验证订单后通知订单验证结果，如果多个服务器有不同的地址，需提供服务器通知url列表。建议提供正式，测试两套回调url。
+
 ####<span id="4.4">4.4传入参数格式</span>
 参数名| 参数类型| 参数说明 | 备注|
 | -------  | ------- |:--------:| -----:|
@@ -170,10 +182,13 @@ ret=-1, msg=’具体原因’
 <font color=red>为了防止Gavegame服务器重复通知带来给用户重复加钱，游戏服务器需要维护是否处理过该订单的状态。另外，当Gavegame服务器通知了已经处理过的订单时，仍按1成功完成该订单返回。</font>
 <br> 
 在游戏服务器返回异常的情况下，Gavegame服务器会间隔1分钟、10、30分钟、60分钟、120分钟、1天重试通知。
+
 ## <span id="title_5">5 注意事项</span>
 在测试时请在SDK中开启测试模式，并在服务器验证时使用测试url。测试服务器和正式服务器连接不同的数据库，因此账号不互通。
+
 ## <span id="title_6">6 附录</span>
 ####<span id="6.1">6.1注意事项</span>
+
 1.	将请求参数串与secret_key拼接生成待签名串，即：参数1=值1&参数2=值2&….&参数n=值n &secret_key=xxx，注意参数串就是最终发送的结果串，参数值需要进行urlencode。
 2.	用sha1算出上述串的sha1值，然后作为sign的值拼接在原请求后。最终请求参数串为：参数1=值1&参数2=值2&….&参数n=值n &sign=yyy
 	
@@ -197,6 +212,7 @@ ret=-1, msg=’具体原因’
      http://server100.service.tiancigame.cn/api/server/check_user?app_id=100&channel_id=1&user_id=77&login_token=1231jsjfjlsf&sign=37d8afb33b07511d471cf11a5a740006e6b939a0
      
    <br>  
+   
 ####<span id="6.3">6.3状态码说明</span>
 状态码|说明|
 | -------------|:---------------:|
