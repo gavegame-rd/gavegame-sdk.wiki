@@ -538,6 +538,7 @@ PaymentRequest支付请求类实体，需要填充如下字段：
 | setAmount | float |商品价格，单位为元 |
 | setCurrency | String | 货币单位，默认为“cny” |
 | setGameUserId | String | 游戏用户ID |
+| setGameUsername | String | 游戏用户名称 |
 | setGameExtra | String | 游戏附加信息 |
 | setServerId | String | 服务器标识|
 
