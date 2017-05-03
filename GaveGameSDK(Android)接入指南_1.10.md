@@ -511,7 +511,7 @@ TivicloudPlatform.getInstance().getUserManager().**updateGameUserInfo**(info);
 
 <font color=red>特别注意：需要区分三种状态，分别在玩家进入对应状态时调用</font>
 
-状态1: 进入区服 "EnterServer" 
+状态1: 进入区服 "EnterServer" （需要创建完角色之后调用，没创建角色，请不要调用 EnterServer ）
  
 状态2: 角色升级  "LevelUp"   
 
