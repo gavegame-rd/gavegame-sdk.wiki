@@ -454,6 +454,9 @@ TivicloudPlatform.getInstance().getUserManager().**bindGameUserInfo**(info);
 	
 	info.setServerId("001");
 	
+	info.setUserLevel(1);
+
+	
 	info.setRoleCreateAt(1486548103);//角色创建时间
 	
 	info.setType("CreateRole"); 
