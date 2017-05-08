@@ -460,7 +460,7 @@ TivicloudPlatform.getInstance().getUserManager().**bindGameUserInfo**(info);
 	
 	info.setUsername("Ant");
 	
-	info.setUserLevel("001");
+	info.setUserLevel("1");
 	
 	info.setServerId("1");
 	
