@@ -626,8 +626,11 @@ PaymentHandler,支付回调：
 	String appID = TivicloudPlatform.getInstance().getAppID();
 
 
-### <span id="title_4">4.身份认证接口</span>
+### <span id="title_4">4.身份认证接口监听</span>
 
+身份认证界面是SDK主动拉起，目前处于关闭状态，
+需要测试请联系技术人员配置
+		
 		TivicloudPlatform.getInstance().Identity(MainActivity.this, new IdentityHandler() {
 			
 			//身份认证成功
