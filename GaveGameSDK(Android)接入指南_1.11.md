@@ -1,4 +1,6 @@
 ## 天赐支付平台SDK接入指南-V1.11.0
+###<font color=red>***所有接口必须要在主线程调用</font>
+
 注：所有接口都需按照要求接入（如有特殊情况，看情况而定来接入），channelID，appID 不要写固定值，在3.12，3.13 接口分别获取 ，如有问题请随时和技术联系
 
 
@@ -248,7 +250,10 @@ gavegameSDK 是天赐之恒有限公司提供给游戏开发者用于将游戏�
 	</TivicloudSDK>
 
 ***3.2.2 初始化接口***
-	
+
+
+
+
 初始化及状态改变，在游戏所在的Activity的相关声明周期方法中，调用TivicloudSDK的如下方法：
 
 	@Override
@@ -336,7 +341,7 @@ gavegameSDK 是天赐之恒有限公司提供给游戏开发者用于将游戏�
   	* String user.getThirdPlatformUserId();     获得第三方用户ID
   
 ##### <span id="3.4">3.4 登录接口</span>
-	
+
 	//登录:
 	TivicloudPlatform.getInstance().getUserManager().requestLogin(this,new UserLoginHandler() {
 		@Override
@@ -380,7 +385,7 @@ gavegameSDK 是天赐之恒有限公司提供给游戏开发者用于将游戏�
 	
 	
 ##### <span id="3.6">3.6 注销用户接口</span>
-	
+
 	TivicloudPlatform.getInstance().getUserManager().requestLogout(new UserLogoutHandler() {
 		@Override
 		protected void onLogoutSuccess(final User user) {
@@ -393,7 +398,8 @@ gavegameSDK 是天赐之恒有限公司提供给游戏开发者用于将游戏�
 	});
  
 ##### <span id="3.7">3.7 注册浮窗账号切换消息回调接口</span>
- <font color=red>【V1.7.0 Change】请务必保证在SDK初始化成功之后调用该接口</font> 
+
+<font color=red>【V1.7.0 Change】请务必保证在SDK初始化成功之后调用该接口</font> 
 
 	TivicloudPlatform.getInstance().getToolbarManager().registerAccountEvent(this,new AccountEventHandler(){
 
@@ -418,6 +424,7 @@ gavegameSDK 是天赐之恒有限公司提供给游戏开发者用于将游戏�
  	 });
  	 
 ##### <span id="3.8">3.8 用户游戏信息上传接口</span>
+
  <font color=red>【V1.10.0 Change】请务必重新接入</font>
   
 ***3.8.1 绑定用户游戏信息（注意：在第一次创建角色时调用此接口）***
@@ -516,6 +523,7 @@ TivicloudPlatform.getInstance().getUserManager().**bindGameUserInfo**(info);
 	
 
 ***3.8.2 更新用户游戏信息***
+ 
 
 TivicloudPlatform.getInstance().getUserManager().**updateGameUserInfo**(info);
 
@@ -604,8 +612,7 @@ PaymentHandler,支付回调：
 		//支付处理中
 		}
 	});
-##### <span id="3.10">3.10 退出游戏接口</span>
-		
+##### <span id="3.10">3.10 退出游戏接口</span>		
 	TivicloudPlatform.getInstance().exit(Activity context, new ExitHandler() {
       @Override
       protected void onExit() {
