@@ -583,6 +583,7 @@ PaymentHandler,支付回调：
 	request.setGameUsername("扬帆起航");
 	request.setGameExtra("extra");//透传字段
 	request.setServerId("服务器标识");
+	request.setCount(1); 数量
 	
 	TivicloudPlatform.getInstance().getPaymentManager().requestPay(request,
 	new PaymentHandler() {
