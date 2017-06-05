@@ -269,8 +269,8 @@ gavegameSDK 是天赐之恒有限公司提供给游戏开发者用于将游戏�
     break;
     default:
     //初始化失败 
-      处理方式：1.提示初始化游戏自身处理重启游戏
-                 2.弹出提示框，要求用户点击重启游戏
+     处理方式：1.提示初始化失败自行处理重启游戏
+                 2.弹出提示框，需用户点击重启游戏
     break;
      }
     }
@@ -341,7 +341,7 @@ gavegameSDK 是天赐之恒有限公司提供给游戏开发者用于将游戏�
   	* String user.getThirdPlatformName();       获得第三方平台名称
   	* String user.getThirdPlatformUserId();     获得第三方用户ID
   
-##### <span id="3.4">3.4 登录接口</span>
+##### <span id="3.4">3.4 登录接口（请在点击登录按钮是调用次接口）</span>
 
 	//登录:
 	TivicloudPlatform.getInstance().getUserManager().requestLogin(this,new UserLoginHandler() {
