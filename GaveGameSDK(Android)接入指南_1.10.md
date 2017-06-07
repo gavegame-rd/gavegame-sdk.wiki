@@ -331,7 +331,7 @@ gavegameSDK 是天赐之恒有限公司提供给游戏开发者用于将游戏�
   	* String user.getThirdPlatformName();       获得第三方平台名称
   	* String user.getThirdPlatformUserId();     获得第三方用户ID
   
-##### <span id="3.4">3.4 登录接口（请在点击登录按钮是调用次接口）</span>
+##### <span id="3.4">3.4 登录接口（请在点击登录按钮是调用此接口）</span>
 	
 	//登录:
 	TivicloudPlatform.getInstance().getUserManager().requestLogin(this,new UserLoginHandler() {
