@@ -563,6 +563,10 @@ PaymentRequest支付请求类实体，需要填充如下字段：
 | setGameExtra | String | 游戏附加信息 |
 | setServerId | String | 服务器标识|
 
+| setServername | String | 服务器名称|
+| setGameUserLevel | String |角色等级|
+
+
 PaymentHandler,支付回调：
 
 	   * onPaymentSuccess(PaymentEvent event)  支付成功
@@ -583,8 +587,9 @@ PaymentHandler,支付回调：
 	request.setCurrency("cny");
 	request.setGameUserId("游戏用户Id");
 	request.setGameUsername("扬帆起航");
-	request.setGameExtra("extra");//透传字段
+	request.setGameUserLevel("10"); 角色等级			request.setGameExtra("extra");//透传字段
 	request.setServerId("服务器标识");
+	request.setServername("测试服");	
 	request.setCount(1); 数量
 	
 	TivicloudPlatform.getInstance().getPaymentManager().requestPay(request,
