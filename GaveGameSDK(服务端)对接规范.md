@@ -45,9 +45,7 @@ server_base_url   |服务器基础地址   |Gavegame服务器基础地址
 
 
   游戏开发者使用Gavegame游戏SDK接入时，会拿到app_id, channel_id, app_key和secret_key这些信息。
-app_id是Gavegame分配给游戏的唯一id；channel_id是游戏所上的平台，如google play的channel_id是1，
-app store的channel_id是2。app_key用来验证游戏前端请求，secret_key用来验证游戏服务器和Gavegame服务器间通信，
-比如用户登陆认证和支付回调，  
+app_id是Gavegame分配给游戏的唯一id；channel_id是游戏所上的平台，如google play的channel_id是1，app store的channel_id是2。app_key用来验证游戏前端请求，secret_key用来验证游戏服务器和Gavegame服务器间通信，比如用户登陆认证和支付回调，  
 <font color=red>请妥善保管secret_key，不要写到前端代码中。</font> 
 
   网络游戏需要用户进行登陆，如平台不要求使用平台账号，则使用Gavegame账号完成注册、登陆。用户登陆成功后，
