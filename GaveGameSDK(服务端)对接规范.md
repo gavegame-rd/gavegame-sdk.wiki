@@ -13,8 +13,8 @@ login_token   |密钥   |服务器对接时需要
 sevenga_order_id   |订单号   |Gavegame订单号
 server_base_url   |服务器基础地址   |Gavegame服务器基础地址
 
-###文档结构：
-[***1.基本介绍***](#title_1)	
+###文档结构：<br>
+[***1.基本介绍***](#title_1)<br>	
 [***2.基本流程***](#title_2)<br>
 --[2.1登录](#2.1)<br>
 --[2.2 支付验证（通知模式）](#2.2)<br>
