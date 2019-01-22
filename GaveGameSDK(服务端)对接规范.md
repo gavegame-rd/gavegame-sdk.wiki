@@ -10,7 +10,6 @@ app_key   |游戏   |调用SDK时需要
 secret_key   |密钥   |服务器对接时需要
 user_id   |用户id   |用户在Gavegame平台的唯一标识
 login_token   |密钥   |服务器对接时需要
-secret_key   |登陆session   |用来验证用户登陆合法性
 sevenga_order_id   |订单号   |Gavegame订单号
 server_base_url   |服务器基础地址   |Gavegame服务器基础地址
 
